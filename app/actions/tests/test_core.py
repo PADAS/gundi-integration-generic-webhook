@@ -46,3 +46,9 @@ def test_a_capped_list_says_so():
 def test_options_are_required():
     with pytest.raises(ValidationError):
         ReferenceDataResponse()
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "JSON data from any system, sent by webhook, with fields you map yourself."
