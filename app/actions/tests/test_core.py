@@ -4,6 +4,8 @@ These models moved here from the connectors that had grown them independently
 (EarthRanger and Global Nature Watch had byte-identical copies), so the
 defaults are a shared contract now and a change here reaches every connector.
 """
+import os
+
 import pytest
 from pydantic import ValidationError
 
@@ -51,4 +53,6 @@ def test_options_are_required():
 def test_type_description_defaults_to_the_portal_text():
     from app import settings
 
+    if os.environ.get("INTEGRATION_TYPE_DESCRIPTION") is not None:
+        pytest.skip("INTEGRATION_TYPE_DESCRIPTION is set in this environment")
     assert settings.INTEGRATION_TYPE_DESCRIPTION == "JSON data from any system, sent by webhook, with fields you map yourself."
